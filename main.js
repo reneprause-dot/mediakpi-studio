@@ -2,7 +2,7 @@
 const { app, BrowserWindow, ipcMain, dialog, shell, safeStorage, Menu } = require('electron');
 const path = require('path');
 const fs = require('fs');
-const { readWorkbook, writeCorrected } = require('./xlsx-io');
+const { readWorkbook, writeCorrected } = require('./build/xlsx-io.bundle.js');
 
 const userFile = (n) => path.join(app.getPath('userData'), n);
 const readJson = (n, dflt) => { try { return JSON.parse(fs.readFileSync(userFile(n), 'utf8')); } catch (e) { return dflt; } };

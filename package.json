@@ -1,22 +1,41 @@
 {
   "name": "mediakpi-studio",
   "productName": "MediaKPI Studio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "KPI-Berechnung und Excel-Prüfung für Mediaagenturen",
   "main": "main.js",
   "author": "René",
   "license": "UNLICENSED",
   "scripts": {
-    "start": "electron .",
+    "start": "npm run bundle && electron .",
     "test": "node test/engine.test.js",
-    "dist": "electron-builder --win nsis --x64"
+    "dist": "npm run bundle && npx --yes electron-builder@25.1.8 --win nsis --x64",
+    "bundle": "esbuild xlsx-io.js --bundle --platform=node --target=node20 --outfile=build/xlsx-io.bundle.js --log-level=warning"
   },
   "build": {
     "appId": "de.mediakpi.studio",
     "productName": "MediaKPI Studio",
-    "files": ["main.js", "preload.js", "xlsx-io.js", "renderer/**/*", "package.json"],
-    "directories": { "output": "dist" },
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "signAndEditExecutable": false },
+    "files": [
+      "main.js",
+      "preload.js",
+      "build/xlsx-io.bundle.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
     "nsis": {
       "oneClick": false,
       "perMachine": false,
@@ -25,6 +44,10 @@
       "artifactName": "MediaKPI-Studio-Setup-${version}.exe"
     }
   },
-  "dependencies": { "exceljs": "^4.4.0" },
-  "devDependencies": { "electron": "^33.2.0", "electron-builder": "^25.1.8" }
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "exceljs": "^4.4.0",
+    "esbuild": "^0.24.0"
+  }
 }
