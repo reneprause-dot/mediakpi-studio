@@ -19,7 +19,8 @@ jobs:
           node-version: 20
       - run: npm install --no-audit --no-fund
       - run: npm test
-      - run: npx electron-builder --win nsis --x64 --publish never
+      - run: npm run bundle
+      - run: npx --yes electron-builder@25.1.8 --win nsis --x64 --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: MediaKPI-Studio-Setup
