@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediaKPI Studio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">K</span><div><b>MediaKPI Studio</b><small id="ver">v–</small></div></div>
+  <nav class="steps" id="steps"></nav>
+  <div class="top-actions"><button class="btn ghost" id="btn-settings" title="Einstellungen und KI-Anbindung">Einstellungen</button></div>
+</header>
+<main id="main"></main>
+<div id="modal-root"></div>
+<div id="toast" class="toast" hidden></div>
+<script src="engine.js"></script>
+<script src="methods-default.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
